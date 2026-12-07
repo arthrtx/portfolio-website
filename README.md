@@ -15,6 +15,7 @@ A creative portfolio to showcase my projects and skills as a Software Developmen
 - **PinSpace Create** — web app for mood boards and collages, Canva + Pinterest style ([live](https://glittery-gaufre-d6756f.netlify.app/) · [code](https://github.com/arthrtx/PinSpace_Create))
 - **FitControl** — gym management desktop app in Python with facial recognition ([code](https://github.com/arthrtx/FitControl))
 - **Game Collection** — Android app in Kotlin + Jetpack Compose to organize a video game collection ([code](https://github.com/arthrtx/GameCollection))
+- **HUROH** — Windows desktop app (Electron + Supabase) that brings finances, agenda and tasks into one place, with Google sign-in, offline use and real-time sync ([live](https://arthrtx.github.io/HUROH/) · [code](https://github.com/arthrtx/HUROH))
 
 ## Features
 
@@ -40,15 +41,26 @@ A creative portfolio to showcase my projects and skills as a Software Developmen
 ## Structure
 
 ```
-index.html      main page
-project.html    project details
-style.css       styles
-script.js       main page logic
-project.js      project page logic
-music.js        music player
-assets/         images, videos and CV
+index.html          main page
+project.html        project page (subway car)
+privacidade.html    privacy policy
+css/
+  style.css         main styles
+  project.css       project page styles
+  metro.css         subway car styles
+  legal.css         privacy page and cookie notice styles
+js/
+  script.js         main page logic
+  project.js        project page logic
+  metro.js          builds the subway car
+  about3.js         About sheet
+  boneco.js         hero character
+  boneco2.js        About character
+  scroll.js         inertial scrolling
+  music.js          music player
+  meniscus.js, footer.js, cookies.js, reg.js
+assets/             images, videos and CV
 ```
-
 
 ## Author
 
