@@ -3,7 +3,7 @@
 .mt-on .pv { background: #030303; animation: none; }
 .mt-on .pv > :not(.mt) { display: none !important; }
 
-.mt { --mt-steel: url("assets/img/tex-inox.webp");
+.mt { --mt-steel: url("../assets/img/tex-inox.webp");
       position: absolute; inset: 0; overflow: hidden; background: #030303; color: #0f2a1d; font: 500 16px/1.5 "Inter Tight", "DM Sans", sans-serif; }
 .mt-stage { position: absolute; left: var(--mt-x, 0px); top: calc(100% - 940px * var(--mt-s, 1)); width: 1920px; height: 940px; transform: scale(var(--mt-s, 1)); transform-origin: 0 0; }
 .mt button { font: inherit; cursor: pointer; }

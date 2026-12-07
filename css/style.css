@@ -152,7 +152,7 @@ button { background: none; border: 0; cursor: pointer; touch-action: manipulatio
 
 /* fim */
 /* rodapé (versão anterior) */
-.outro { --bg: #ececea; --foot: #141414; --fp: 1; position: relative; z-index: 2; overflow: hidden; margin-top: -32px; padding: 34px 0 20px; background: var(--bg) url("assets/img/tex-grao.webp"); color: var(--foot); font-family: "Inter Tight", sans-serif; border-radius: 32px 32px 0 0; transform: translate3d(0, calc((1 - var(--fp)) * 60px), 0); box-shadow: 0 -24px 50px rgba(0, 0, 0, .4); }
+.outro { --bg: #ececea; --foot: #141414; --fp: 1; position: relative; z-index: 2; overflow: hidden; margin-top: -32px; padding: 34px 0 20px; background: var(--bg) url("../assets/img/tex-grao.webp"); color: var(--foot); font-family: "Inter Tight", sans-serif; border-radius: 32px 32px 0 0; transform: translate3d(0, calc((1 - var(--fp)) * 60px), 0); box-shadow: 0 -24px 50px rgba(0, 0, 0, .4); }
 .outro :focus-visible { outline-color: var(--foot); }
 .outro-band { display: flex; flex-direction: column; align-items: flex-start; width: max-content; margin: 6px auto 30px; }
 .outro-noun { font-style: italic; font-weight: 600; letter-spacing: -.03em; }
@@ -211,7 +211,7 @@ button { background: none; border: 0; cursor: pointer; touch-action: manipulatio
 .ab2-links a:hover { color: var(--accent); }
 .ab2-card, .ab2-resume { grid-column: 3 / -1; border-radius: var(--r); scroll-margin-top: var(--g); }
 .ab2-card1 { position: relative; overflow: hidden; background: var(--accent); color: #fff; padding: clamp(1.25rem, 3vw, 3rem); }
-.ab2-card1::after { content: ""; position: absolute; right: -3%; top: 8%; width: 46%; aspect-ratio: 898/359; background: url("assets/img/tag.png") center / contain no-repeat; opacity: .14; pointer-events: none; }
+.ab2-card1::after { content: ""; position: absolute; right: -3%; top: 8%; width: 46%; aspect-ratio: 898/359; background: url("../assets/img/tag.png") center / contain no-repeat; opacity: .14; pointer-events: none; }
 .ab2-c1 { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.25rem; }
 .ab2-c1-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font: 500 .875rem var(--mono); text-transform: uppercase; }
 .ab2-name { font: 800 clamp(3rem, 11vw, 11rem)/.85 var(--display); letter-spacing: -.05em; }
@@ -582,14 +582,14 @@ main:focus { outline: none; }
 }
 .proj-music .music-ambient { filter: blur(60px) grayscale(1); }
 .proj-music { margin-top: -1px; }
-.pm-bg { background: url("assets/img/projects-bg.jpg") center center / cover no-repeat; }
+.pm-bg { background: url("../assets/img/projects-bg.jpg") center center / cover no-repeat; }
 .proj-music::before { content: ""; position: absolute; inset: 0px; z-index: -1; pointer-events: none; }
 .proj-music { isolation: isolate; background: transparent; }
 .proj-music::before { background: linear-gradient(rgba(13, 17, 23, 0) 0%, rgba(13, 17, 23, 0.35) 14%, rgba(13, 17, 23, 0.55) 32%, rgba(13, 17, 23, 0.55) 78%, rgb(13, 17, 23) 100%); }
 .pm-bg { mask-image: linear-gradient(transparent 0%, rgb(0, 0, 0) 32%); }
 .proj-music .pm-inner { transition: opacity 0.2s linear; }
 .proj-music .music-ambient { display: none; }
-.pm-bg { background-image: url("assets/img/projects-bg-bw.jpg"); }
+.pm-bg { background-image: url("../assets/img/projects-bg-bw.jpg"); }
 .proj-music .pm-bg { filter: none; }
 .proj-music.pm-off .music-card, .proj-music.pm-off .music-card-art::before, .proj-music.pm-off .music-eq i { animation-play-state: paused !important; }
 body.overlay-open .proj-music .music-card, body.overlay-open .proj-music .music-card-art::before { animation-play-state: paused !important; }
@@ -830,23 +830,23 @@ body.overlay-open .proj-music .music-card, body.overlay-open .proj-music .music-
 /* letras-balao recortadas da imagem de referencia */
 .kh-title .kh-w, .kh-title .kh-w:last-child { filter: none; text-shadow: none; }
 .kh-title .kh-w i[data-l] { position: relative; width: var(--w); height: var(--h); margin: .012em .008em .012em 0; padding: 0; overflow: hidden; vertical-align: bottom; letter-spacing: 0; line-height: .82em; white-space: nowrap; background: var(--img) 0 0 / 100% 100% no-repeat; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(.07em .18em .09em rgba(10,14,20,.78)); transform-origin: 50% 100%; }
-.kh-title .kh-w:first-child i:nth-of-type(1) { --n: 0; --w: 0.720em; --h: .826em; --img: url("assets/img/baloes/c0.png?v=5"); }
-.kh-title .kh-w:first-child i:nth-of-type(2) { --n: 1; --w: 0.612em; --h: .826em; --img: url("assets/img/baloes/c1.png?v=2"); }
-.kh-title .kh-w:first-child i:nth-of-type(3) { --n: 2; --w: 0.520em; --h: .826em; --img: url("assets/img/baloes/c2.png?v=2"); }
-.kh-title .kh-w:first-child i:nth-of-type(4) { --n: 3; --w: 0.676em; --h: .826em; --img: url("assets/img/baloes/c3.png?v=2"); }
-.kh-title .kh-w:first-child i:nth-of-type(5) { --n: 4; --w: 0.534em; --h: .826em; --img: url("assets/img/baloes/c4.png?v=3"); }
-.kh-title .kh-w:first-child i:nth-of-type(6) { --n: 5; --w: 0.181em; --h: .826em; --img: url("assets/img/baloes/c5.png?v=3"); }
-.kh-title .kh-w:first-child i:nth-of-type(7) { --n: 6; --w: 0.664em; --h: .826em; --img: url("assets/img/baloes/c6.png?v=2"); }
-.kh-title .kh-w:first-child i:nth-of-type(8) { --n: 7; --w: 0.560em; --h: .826em; --img: url("assets/img/baloes/c7.png?v=3"); }
-.kh-title .kh-w:last-child i:nth-of-type(1) { --n: 0; --w: 0.531em; --h: .74em; --img: url("assets/img/baloes-grossos/p0.png?v=5"); }
-.kh-title .kh-w:last-child i:nth-of-type(2) { --n: 1; --w: 0.617em; --h: .74em; --img: url("assets/img/baloes-grossos/p1.png?v=3"); }
-.kh-title .kh-w:last-child i:nth-of-type(3) { --n: 2; --w: 0.548em; --h: .74em; --img: url("assets/img/baloes-grossos/p2.png?v=3"); }
-.kh-title .kh-w:last-child i:nth-of-type(4) { --n: 3; --w: 0.522em; --h: .74em; --img: url("assets/img/baloes-grossos/p3.png?v=3"); }
-.kh-title .kh-w:last-child i:nth-of-type(5) { --n: 4; --w: 0.488em; --h: .74em; --img: url("assets/img/baloes-grossos/p4.png?v=3"); }
-.kh-title .kh-w:last-child i:nth-of-type(6) { --n: 5; --w: 0.617em; --h: .74em; --img: url("assets/img/baloes-grossos/p5.png?v=3"); }
-.kh-title .kh-w:last-child i:nth-of-type(7) { --n: 6; --w: 0.461em; --h: .74em; --img: url("assets/img/baloes-grossos/p6.png?v=3"); }
-.kh-title .kh-w:last-child i:nth-of-type(8) { --n: 7; --w: 0.235em; --h: .74em; --img: url("assets/img/baloes-grossos/p7.png?v=3"); }
-.kh-title .kh-w:last-child i:nth-of-type(9) { --n: 8; --w: 0.617em; --h: .74em; --img: url("assets/img/baloes-grossos/p8.png?v=3"); }
+.kh-title .kh-w:first-child i:nth-of-type(1) { --n: 0; --w: 0.720em; --h: .826em; --img: url("../assets/img/baloes/c0.png?v=5"); }
+.kh-title .kh-w:first-child i:nth-of-type(2) { --n: 1; --w: 0.612em; --h: .826em; --img: url("../assets/img/baloes/c1.png?v=2"); }
+.kh-title .kh-w:first-child i:nth-of-type(3) { --n: 2; --w: 0.520em; --h: .826em; --img: url("../assets/img/baloes/c2.png?v=2"); }
+.kh-title .kh-w:first-child i:nth-of-type(4) { --n: 3; --w: 0.676em; --h: .826em; --img: url("../assets/img/baloes/c3.png?v=2"); }
+.kh-title .kh-w:first-child i:nth-of-type(5) { --n: 4; --w: 0.534em; --h: .826em; --img: url("../assets/img/baloes/c4.png?v=3"); }
+.kh-title .kh-w:first-child i:nth-of-type(6) { --n: 5; --w: 0.181em; --h: .826em; --img: url("../assets/img/baloes/c5.png?v=3"); }
+.kh-title .kh-w:first-child i:nth-of-type(7) { --n: 6; --w: 0.664em; --h: .826em; --img: url("../assets/img/baloes/c6.png?v=2"); }
+.kh-title .kh-w:first-child i:nth-of-type(8) { --n: 7; --w: 0.560em; --h: .826em; --img: url("../assets/img/baloes/c7.png?v=3"); }
+.kh-title .kh-w:last-child i:nth-of-type(1) { --n: 0; --w: 0.531em; --h: .74em; --img: url("../assets/img/baloes-grossos/p0.png?v=5"); }
+.kh-title .kh-w:last-child i:nth-of-type(2) { --n: 1; --w: 0.617em; --h: .74em; --img: url("../assets/img/baloes-grossos/p1.png?v=3"); }
+.kh-title .kh-w:last-child i:nth-of-type(3) { --n: 2; --w: 0.548em; --h: .74em; --img: url("../assets/img/baloes-grossos/p2.png?v=3"); }
+.kh-title .kh-w:last-child i:nth-of-type(4) { --n: 3; --w: 0.522em; --h: .74em; --img: url("../assets/img/baloes-grossos/p3.png?v=3"); }
+.kh-title .kh-w:last-child i:nth-of-type(5) { --n: 4; --w: 0.488em; --h: .74em; --img: url("../assets/img/baloes-grossos/p4.png?v=3"); }
+.kh-title .kh-w:last-child i:nth-of-type(6) { --n: 5; --w: 0.617em; --h: .74em; --img: url("../assets/img/baloes-grossos/p5.png?v=3"); }
+.kh-title .kh-w:last-child i:nth-of-type(7) { --n: 6; --w: 0.461em; --h: .74em; --img: url("../assets/img/baloes-grossos/p6.png?v=3"); }
+.kh-title .kh-w:last-child i:nth-of-type(8) { --n: 7; --w: 0.235em; --h: .74em; --img: url("../assets/img/baloes-grossos/p7.png?v=3"); }
+.kh-title .kh-w:last-child i:nth-of-type(9) { --n: 8; --w: 0.617em; --h: .74em; --img: url("../assets/img/baloes-grossos/p8.png?v=3"); }
 .kh-title .kh-reg { margin-left: .08em; left: 0 !important; top: -.05em; vertical-align: top; }
 .kh-title .kh-w:last-child { white-space: nowrap; }
 @media (max-width: 720px) { .kh-title .kh-w:last-child i[data-l] { margin-right: .035em; } }

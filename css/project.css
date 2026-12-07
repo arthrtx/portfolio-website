@@ -2345,7 +2345,7 @@ body.contact-open .contact-panel {
   }
 }
 .pm-bg {
-  background: url("assets/img/projects-bg.jpg") center / cover no-repeat;
+  background: url("../assets/img/projects-bg.jpg") center / cover no-repeat;
 }
 .proj-music::before {
   content: "";
@@ -2451,7 +2451,7 @@ body.paper-lock {
   inset: 0 0 18px;
   pointer-events: auto;
   background-color: #f5f3ee;
-  background-image: url("assets/img/tex-grao-proj.webp");
+  background-image: url("../assets/img/tex-grao-proj.webp");
   border-radius: 0 0 22px 22px;
   box-shadow:
     0 30px 60px rgba(0, 0, 0, 0.45),
@@ -3663,7 +3663,7 @@ footer.outro {
    ====================================================== */
 footer.outro {
   background-color: var(--bg);
-  background-image: url("assets/img/tex-grao.webp");
+  background-image: url("../assets/img/tex-grao.webp");
   color: var(--ink);
   font-family: "Inter Tight", "DM Sans", sans-serif;
 }
@@ -4649,7 +4649,7 @@ footer.outro {
   display: none;
 }
 .pm-bg {
-  background-image: url("assets/img/projects-bg-bw.jpg");
+  background-image: url("../assets/img/projects-bg-bw.jpg");
 }
 .proj-music .pm-bg {
   filter: none;
@@ -5049,7 +5049,7 @@ body.pmodal-lock .mini-player:not(.show) {
 .ab2-card1::before {
   pointer-events: none;
   opacity: 0.07;
-  background: url("assets/img/tag.png") center / contain no-repeat;
+  background: url("../assets/img/tag.png") center / contain no-repeat;
   width: min(980px, 95%);
   top: 50%;
   right: -6%;
