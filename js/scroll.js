@@ -2,8 +2,8 @@
 // Serve a página e a folha do Sobre (.paper-scroll) com o mesmo andamento.
 (() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const PESO = 0.7;      // menor = mais duro
-    const SUAVE = 0.1;     // menor = desliza mais
+    const PESO = 0.5;      // menor = mais duro
+    const SUAVE = 0.13;     // menor = desliza mais
 
     // um deslizador por superfície rolável; `el()` devolve o elemento que rola (a página usa o documento)
     const criar = (el) => {

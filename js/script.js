@@ -683,14 +683,13 @@ document.addEventListener("keydown", (e) => {
         no.replaceWith(...letras);
         return letras;
     });
-    // titulo principal: surge do desfoque, letra a letra, sem ressalto
+    // titulo principal: sobe e aparece, letra a letra, sem ressalto (sem desfoque: pesava no arranque)
     const encher = (el) => el.querySelectorAll(".kh-w").forEach((palavra, p) => separar(palavra).forEach((l, n) => {
         if (parado) return;
-        const sombra = "";
         l.animate([
-            { translate: "0 .12em", opacity: 0, filter: "blur(14px) " + sombra },
-            { translate: "0 0", filter: "blur(0px) " + sombra }
-        ], { duration: 1100, delay: p * 160 + n * 45, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+            { translate: "0 .12em", opacity: 0 },
+            { translate: "0 0" }
+        ],{ duration: 1100, delay: p * 160 + n * 45, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
     }));
     const entrar = (el) => {
         if (el.matches(".kh-title")) { encher(el); return; }
@@ -741,36 +740,20 @@ if (disco && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 
-// transição do início ao fazer scroll
+// ecrãs do início
 // ======================================================
 const inicio = document.getElementById("inicio");
 
 if (inicio) {
-    let pedido = false;
-    let ultimoValor = "";
-    const elementos = inicio.querySelectorAll(".kh-screens");
-
-    const atualizarInicio = () => {
-        pedido = false;
-        const p = Math.min(1, Math.max(0, scrollY / (inicio.offsetHeight * 0.9)));
-        const valor = p.toFixed(3);
-        if (valor === ultimoValor) return;
-        ultimoValor = valor;
-        elementos.forEach(el => el.style.setProperty("--hp", valor));
-    };
+    // o fundo só começa a mover depois de a página e as imagens estarem prontas
+    addEventListener("load", () => {
+        Promise.all([...inicio.querySelectorAll(".kh-track img")].map(img => img.decode().catch(() => {})))
+            .then(() => inicio.classList.add("kh-pronto"));
+    }, { once: true });
 
     new IntersectionObserver((entradas) => {
         inicio.classList.toggle("kh-off", !entradas[0].isIntersecting);
     }).observe(inicio);
-
-    window.addEventListener("scroll", () => {
-        if (!pedido) {
-            pedido = true;
-            requestAnimationFrame(atualizarInicio);
-        }
-    }, { passive: true });
-
-    atualizarInicio();
 }
 
 
