@@ -3,43 +3,83 @@
 
 <head>
     <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("lang")==="pt"){document.documentElement.lang="pt";document.documentElement.classList.add("pre-pt")}}catch(e){}</script>
+<style>html.pre-pt body{visibility:hidden;animation:prePt 0s 1.5s forwards}@keyframes prePt{to{visibility:visible}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arthur Sal | Portfolio</title>
 
-    <link rel="stylesheet" href="style.css?v=90">
+    <link rel="stylesheet" href="style.css?v=275">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&family=Montserrat:wght@300;400;600;700;800;900&family=Roboto+Slab:wght@300;400&family=Urbanist:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;0,700;0,800;1,600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=DM+Sans:wght@300;400;500;600&family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sideNav">
-    <span></span><span></span><span></span>
-</button>
+<a class="skip" href="#conteudo" data-i18n="skip">Skip to content</a>
 
-<nav class="side-nav" id="sideNav" aria-label="Main menu">
-    <div class="side-pill">
-        <a class="side-item" href="#inicio" data-target="inicio">
-            <span class="side-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></span>
-            <span class="side-label" data-i18n="nav.home">Home</span>
-        </a>
-        <a class="side-item" href="#sobre" data-target="" data-open-panel>
-            <span class="side-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
-            <span class="side-label" data-i18n="nav.about">About</span>
-        </a>
-        <a class="side-item" href="#portfolio" data-target="portfolio">
-            <span class="side-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg></span>
-            <span class="side-label" data-i18n="nav.projects">Projects</span>
-        </a>
-    </div>
-    <a class="side-round side-item" href="#contacto" data-target="" data-open-contact aria-label="Contact">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-    </a>
-</nav>
+<header class="top">
+    <a class="top-mark" href="#inicio">arthr.tx</a>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Mudar para português"><b class="lang-pill" aria-hidden="true"></b><span data-l="pt">PT</span><span data-l="en">EN</span></button>
+    <nav class="side-nav" id="sideNav" aria-label="Main menu">
+        <a class="side-item" href="#inicio" data-target="inicio"><svg class="dk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span data-i18n="nav.home">Home</span></a>
+        <a class="side-item" href="#sobre" data-target="" data-open-panel><svg class="dk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.6 3.3-5.6 7.2-5.6s6.6 2 7.2 5.6"/></svg><span data-i18n="nav.about">About</span></a>
+        <a class="side-item" href="#portfolio" data-target="portfolio"><svg class="dk-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-i18n="nav.projects">Projects</span></a>
+        <button class="contact-tab" id="contactTab" type="button" aria-controls="contactPanel" aria-expanded="false"><svg class="dk-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><span data-i18n="contact.tab">Contact</span></button>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sideNav"><span></span><span></span></button>
+</header>
+<div class="top-rail" id="topRail" aria-hidden="true"></div>
 
-<main>
+<main id="conteudo" tabindex="-1">
 
 <section id="inicio" class="hero kh">
+
+    <div class="kh-head">
+        <span class="kh-badge" data-i18n="kh.badge">Arthur Sal · Software Developer</span>
+        <div class="kh-pullbox">
+            <span class="kh-pull-hint" aria-hidden="true" data-i18n="kh.pull">Pull to know more about me</span>
+            <button class="kh-pull" id="aboutPull" type="button" aria-controls="aboutPaper" aria-expanded="false"><span data-i18n="nav.about">About</span></button>
+        </div>
+    </div>
+
+    <div class="kh-stage">
+    <h1 class="kh-title" aria-label="Creative Portfolio"><span class="kh-w">Creative</span> <span class="kh-w">Portfolio</span></h1>
+    <div class="kh-boneco" aria-hidden="true"><canvas id="boneco" width="602" height="598"></canvas></div>
+    </div>
+
+    <div class="kh-grid">
+        <div class="kh-intro">
+            <p class="kh-sub" data-i18n="kh.sub">Websites, apps and systems — built with code and creativity.</p>
+            <div class="kh-btns"><a class="kh-cta fx" href="#portfolio"><svg class="fb-ar fb-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg><span data-i18n="kh.cta">See projects</span><span class="fx-fill" aria-hidden="true"><span data-i18n="kh.cta">See projects</span></span><svg class="fb-ar fb-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a><button class="kh-cta2" type="button" onclick="document.getElementById('contactTab').click()"><span data-i18n="contact.tab">Contact</span></button></div>
+        </div>
+
+        <div class="kh-poster" aria-hidden="true">
+            <div class="kp-title"><b data-i18n="kp.t1">CREATE</b> &amp; <span data-i18n="kp.t2">STAY REAL</span></div>
+            <div class="kp-row"><span>VOL. /1</span><span data-i18n="kp.code">CODE</span><span>—</span><span data-i18n="kp.music">MUSIC</span></div>
+            <div class="kp-item"><b>(01)</b><span data-i18n-html="kp.1">Make things that<br>sound like you</span></div>
+            <div class="kp-item"><b>(02)</b><span data-i18n-html="kp.2">Every idea starts<br>as a beat</span></div>
+            <div class="kp-row"><span>(R.1)</span><span>©26</span><span data-i18n="kp.3">Original only</span><span>PT</span></div>
+        </div>
+
+        <div class="kh-meta" aria-hidden="true">
+            <div class="km-row"><span>ARTHR.TX</span><span>©2026</span></div>
+            <div class="km-small" data-i18n-html="km.s1">Software developer<br>web · apps · systems</div>
+            <div class="km-small">github.com/arthrtx<br>@arthrtx</div>
+            <div class="km-row"><span>BARCELOS</span><span>PORTUGAL</span></div>
+            <div class="km-row"><span>PT</span><span>+351</span></div>
+        </div>
+
+        <div class="disc" id="disc">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="d-body" cx="100" cy="100" r="99"/><circle class="d-groove" cx="100" cy="100" r="70"/><circle class="d-groove" cx="100" cy="100" r="74"/><circle class="d-groove" cx="100" cy="100" r="78"/><circle class="d-groove" cx="100" cy="100" r="82"/><circle class="d-groove" cx="100" cy="100" r="86"/><circle class="d-groove" cx="100" cy="100" r="90"/><circle class="d-groove" cx="100" cy="100" r="94"/><path class="d-mark" d="M100 11 A89 89 0 0 1 163 37"/><path class="d-mark" d="M100 189 A89 89 0 0 1 37 163"/><path class="d-mark d-mark2" d="M22 100 A78 78 0 0 1 45 45"/><circle class="d-label" cx="100" cy="100" r="64"/><circle class="d-ring" cx="100" cy="100" r="58"/><circle class="d-dot" cx="100" cy="42" r="2.5"/></svg>
+            <span class="disc-shine" aria-hidden="true"></span>
+            <span class="disc-arm" aria-hidden="true"><i></i></span>
+            <button type="button" class="disc-play" id="discPlay">
+                <span class="disc-btn"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>
+                <b class="t-play" data-i18n="disc.play">Play music</b><b class="t-pause" data-i18n="disc.pause">Pause</b>
+                <small id="discTrack">Sunset Drive</small>
+            </button>
+        </div>
+    </div>
 
     <div class="kh-screens" aria-hidden="true">
         <div class="kh-plane">
@@ -49,41 +89,6 @@
             <div class="kh-row" style="--d:97s"><div class="kh-track"><img src="assets/hero/b10.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b11.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b12.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b13.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b14.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b15.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b16.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b17.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b01.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b10.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b11.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b12.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b13.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b14.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b15.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b16.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b17.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b01.jpg?v=90" alt="" loading="eager" decoding="async"></div></div>
             <div class="kh-row" style="--d:106s"><div class="kh-track"><img src="assets/hero/b13.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b14.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b15.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b16.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b17.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b01.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b02.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b03.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b04.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b13.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b14.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b15.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b16.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b17.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b01.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b02.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b03.jpg?v=90" alt="" loading="eager" decoding="async"><img src="assets/hero/b04.jpg?v=90" alt="" loading="eager" decoding="async"></div></div>
         </div>
-    </div>
-    <div class="kh-veil" aria-hidden="true"></div>
-
-    <span class="kh-pull-hint" aria-hidden="true" data-i18n="kh.pull">Pull to know more about me</span>
-    <button class="kh-pull" id="aboutPull" type="button" aria-label="Open about me" aria-controls="aboutPaper" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="c1" d="m7 7 5 5 5-5"/><path class="c2" d="m7 12 5 5 5-5"/></svg>
-    </button>
-    <button class="lang-btn kh-lang" id="langBtn" type="button" aria-label="Mudar para português"><b class="lang-pill" aria-hidden="true"></b><span data-l="pt">PT</span><span data-l="en">EN</span></button>
-
-    <div class="kh-meta" aria-hidden="true">
-        <div class="km-row km-1"><span>ARTHR.TX</span><span>©2026</span></div>
-        <div class="km-small km-s1" data-i18n-html="km.s1">Software developer<br>web · apps · systems</div>
-        <div class="km-row km-2"><span>PT</span><span class="km-small">github.com/arthrtx<br>@arthrtx</span><span>+351</span></div>
-        <div class="km-row km-3"><span>BARCELOS</span></div>
-        <div class="km-row km-4"><span>PORTUGAL</span><span class="km-badge"><i data-i18n="km.b1">Open</i><b>→</b><i data-i18n="km.b2">To work</i></span></div>
-    </div>
-
-    <div class="kh-poster" aria-hidden="true">
-        <div class="kp-title"><span><b data-i18n="kp.t1">CREATE</b> <i class="kp-dot"></i> &amp;</span><span data-i18n="kp.t2">STAY REAL</span></div>
-        <div class="kp-row kp-dates"><span>VOL. /1</span><span data-i18n="kp.code">CODE</span><span>—</span><span data-i18n="kp.music">MUSIC</span></div>
-        <div class="kp-grid">
-            <div class="kp-dots"><i></i><i></i></div>
-            <div class="kp-item kp-i1"><b>(01)</b><span data-i18n-html="kp.1">Make things that<br>sound like you</span></div>
-            <div class="kp-tag">(R.1)</div>
-            <div class="kp-item kp-i2"><b>(02)</b><span data-i18n-html="kp.2">Every idea starts<br>as a beat</span></div>
-            <div class="kp-dots kp-dots-r"><i></i><i></i></div>
-        </div>
-        <div class="kp-row kp-foot"><span>©26</span><span data-i18n="kp.3">Original only</span><span>PT</span></div>
-    </div>
-
-    <div class="kh-center">
-        <span class="kh-badge"><i></i><span data-i18n="kh.badge">Arthur Sal · Software Developer</span></span>
-        <h1 class="kh-title" aria-label="Creative Portfolio®"><span>Creative</span> <span>Portfolio<sup class="kh-reg" aria-hidden="true">®</sup></span></h1>
-        <p class="kh-sub" data-i18n="kh.sub">Websites, apps and systems — built with code and creativity.</p>
-        <a class="kh-cta" href="#portfolio"><span data-i18n="kh.cta">See projects</span> <i aria-hidden="true">↓</i></a>
     </div>
 
 </section>
@@ -199,12 +204,41 @@
 
 
 
+<section id="comunidade" class="pinsec pin2" aria-labelledby="pinTitle">
+    <div class="p2-inner">
+        <div class="p2-text">
+            <span class="p2-kick" data-i18n="pin.kick">PinSpace · creative community</span>
+            <h2 id="pinTitle" data-i18n-html="pin.title2"><span class="cu cu-a" data-n="Ana"><span class="sl">Mee</span>t</span> <span class="cu cu-b" data-n="Leo">my</span> creative <em class="cx">community<i class="cx-rot" aria-hidden="true"></i><svg class="cx-ptr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg><span class="cx-re" aria-hidden="true"><b>🎨 81</b><b>🙌 53</b><b>📌 46</b></span></em></h2>
+            <p data-i18n="pin.sub">A space to create mood boards and collages, share them, follow other people and listen to music while you create.</p>
+            <ul class="p2-feat">
+                <li><b>01</b><span data-i18n="pin.a">Create</span></li>
+                <li><b>02</b><span data-i18n="pin.b">Share</span></li>
+                <li><b>03</b><span data-i18n="pin.c">Listen</span></li>
+            </ul>
+            <div class="p2-btns">
+                <a class="p2-main" href="https://glittery-gaufre-d6756f.netlify.app/" target="_blank" rel="noopener"><span data-i18n="pin.visit">Visit PinSpace</span> ↗</a>
+                <a class="p2-alt" href="https://github.com/arthrtx/PinSpace_Create" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+        <div class="p2-stage">
+            <a class="p2-frame" href="https://glittery-gaufre-d6756f.netlify.app/" target="_blank" rel="noopener" aria-label="Visit PinSpace">
+                <span class="p2-bar" aria-hidden="true"><i></i><i></i><i></i><u>pinspace.netlify.app</u></span>
+                <video id="pinVideo" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" src="assets/projects/pinspace/intro.mp4" poster="assets/projects/pinspace/intro.jpg" muted loop playsinline autoplay preload="metadata"></video>
+            </a>
+            <div class="p2-guide" aria-hidden="true">
+                <span class="p2-bubble" data-i18n="pin.bubble">Click and come see it!</span>
+                <img src="assets/img/boneco-aponta-sm.png?v=3" alt="" loading="lazy">
+                <i class="p2-spark"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
 </main>
 
 <footer class="outro" id="outro">
 
     <div class="outro-band">
-        <span class="outro-the" aria-hidden="true" data-i18n="outro.the">the</span>
         <h2 class="outro-name" aria-label="Arthur"><span class="on">Art</span>hur</h2>
         <span class="outro-noun" data-i18n="outro.noun">noun · software developer</span>
     </div>
@@ -220,6 +254,8 @@
             <a href="https://github.com/arthrtx" target="_blank" rel="noopener">/ GitHub</a>
             <a href="https://www.linkedin.com/in/arthur-de-sal-01b231438/" target="_blank" rel="noopener">/ LinkedIn</a>
             <a href="mailto:arthurrthr1988@gmail.com">/ Email</a>
+            <a href="privacidade.html" data-i18n="legal.link">/ Privacy &amp; Cookies</a>
+            <button type="button" class="ck-reabrir" id="ckReabrir" data-i18n="ck.settings">/ Cookie settings</button>
         </div>
         <button type="button" class="outro-up" id="outroUp"><span data-i18n="outro.up">Back to top</span></button>
         <span class="outro-copy">2026 © Arthur da Hora de Sal</span>
@@ -227,16 +263,12 @@
 
 </footer>
 
-<button class="contact-tab" id="contactTab" type="button" aria-controls="contactPanel" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-    <span data-i18n="contact.tab">Contact</span>
-</button>
-
+<button class="cf-tab" id="cfTab" type="button" aria-controls="contactPanel" onclick="document.getElementById('contactTab').click()"><span data-i18n="contact.tab">Contact</span></button>
 <div class="contact-shade" id="contactShade" aria-hidden="true"></div>
 <aside class="contact-panel" id="contactPanel" role="dialog" aria-modal="true" aria-labelledby="contactTitle" aria-hidden="true">
     <div class="cp-head">
         <span class="cp-kicker" data-i18n="contact.kicker">Let's talk</span>
-        <button class="panel-close" id="contactClose" type="button" aria-label="Close"><span></span><span></span></button>
+        <button class="panel-close" id="contactClose" type="button"><span data-i18n="pv.close">Close</span></button>
     </div>
     <h2 class="cp-title" id="contactTitle" data-i18n="contact.title">Contact Me</h2>
     <p class="cp-sub" data-i18n="contact.sub">Have a project or an opportunity? Send me a message and I'll get back to you.</p>
@@ -247,18 +279,21 @@
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_subject" value="New message from Portfolio">
 
+    <label for="nome" data-i18n="contact.name">Name</label>
     <input type="text"
            id="nome"
            name="Name"
            placeholder="Name" data-i18n-ph="contact.name"
            required>
 
+    <label for="email">Email</label>
     <input type="email"
            id="email"
            name="Email"
            placeholder="Email"
            required>
 
+    <label for="mensagem" data-i18n="contact.msg">Message</label>
     <textarea
         id="mensagem"
         name="Message"
@@ -266,7 +301,12 @@
         placeholder="Message" data-i18n-ph="contact.msg"
         required></textarea>
 
-    <button type="submit" data-i18n="contact.send">Send</button>
+    <label class="f-aceito" for="aceito">
+        <input type="checkbox" id="aceito" name="Privacy accepted" value="yes" required>
+        <span><span data-i18n="form.accept">I have read and accept the</span> <a href="privacidade.html" target="_blank" rel="noopener" data-i18n="form.policy">Privacy &amp; Cookies Policy</a><span data-i18n="form.accept2">, and agree to my data being used to reply to this message.</span></span>
+    </label>
+
+    <button type="submit" class="fx"><span data-i18n="contact.send">Send</span><span class="fx-fill" aria-hidden="true"><span data-i18n="contact.send">Send</span></span></button>
 
 </form>
     <div class="cp-links">
@@ -287,80 +327,59 @@
                 <div class="ab2-top">
                     <button class="lang-btn kh-lang ab2-lang" id="langBtn2" type="button" aria-label="Mudar para português"><b class="lang-pill" aria-hidden="true"></b><span data-l="pt">PT</span><span data-l="en">EN</span></button>
                     <div class="ab2-seg"><span>©26</span><b data-i18n="ab2.about">About</b><span data-i18n="ab2.archive">Archive</span></div>
-                    <button class="ab2-x" id="paperClose" type="button" aria-label="Close"><span data-i18n="pv.close">Close</span></button>
+                    <button class="ab2-x" id="paperClose" type="button"><span data-i18n="pv.close">Close</span></button>
                 </div>
 
-                <div class="ab2-panel">
-                    <div class="ab2-pill"><span data-i18n="ab2.p1">Arthur's</span><span data-i18n="ab2.p2">Code</span><span data-i18n="ab2.p3">Media</span></div>
-
-                    <nav class="ab2-links">
-                        <a href="#ab2-me" data-i18n="ab2.l1">About</a>
-                        <a href="#ab2-skills" data-i18n="ab2.l2">Skills</a>
-                        <a href="#ab2-resume" data-i18n="ab2.l3">Resume</a>
-                        <a href="https://github.com/arthrtx" target="_blank" rel="noopener" data-i18n="ab2.others">Others</a>
-                        <a class="ab2-cv" href="assets/Arthur-Sal-CV.pdf" target="_blank" data-i18n="resume.cvBtn">Download CV</a>
-                    </nav>
-                    <article class="ab2-card ab2-card1" id="ab2-me">
-                        <div class="ab2-c1">
-                            <div class="ab2-c1-head">
-                                <span class="ab2-kick" data-i18n="about.title">About Me</span>
-                                <p class="ab2-note" data-i18n="w.about.sub">Software Development student</p>
-                            </div>
-                            <h2 class="ab2-name">ARTHUR SAL</h2>
-                            <p class="ab2-text" data-i18n="about.text">I'm a Software Development student focused on programming and systems analysis. I enjoy combining technology and creativity to build practical and interesting projects. I'm currently looking for opportunities where I can learn, develop my skills, and gain experience in the tech industry.</p>
-                            <span class="ab2-slant" aria-hidden="true"></span>
+                <div class="ab2-panel ab3">
+                    <div class="ab3-hero" id="ab2-me">
+                        <div class="ab3-card">
+                            <img class="ab3-tag" src="assets/img/tag.png" alt="" aria-hidden="true">
+                            <img class="ab3-boneco" src="assets/img/boneco-corpo-limpo.png?v=1" alt="">
+                            <h2 class="ab3-name">Arthur<br>Sal</h2>
                         </div>
-                    </article>
-                    <article class="ab2-card ab2-card2" id="ab2-skills">
-                        <div class="ab2-c2l">
-                            <h3 class="ab2-script"><i>a/</i><span data-i18n="ab2.skills">Skills</span></h3>
-                            <p class="ab2-note" data-i18n="ab2.skillsSub">Tools I work with every day — and keep learning.</p>
-                            <div class="ab2-box">
-                                <h4 data-i18n="skills.lang">Languages</h4>
-                                <div class="skills" id="skillsLanguages"></div>
-                                <h4 data-i18n="skills.tools">Tools &amp; Others</h4>
-                                <div class="skills" id="skillsTools"></div>
+                        <div class="ab3-info">
+                            <span class="ab3-kick" data-i18n="about.title">About Me</span>
+                            <p class="ab3-lead" data-i18n-html="ab3.lead">I'm a Software Development student. I like mixing <em>technology and creativity</em> to build practical projects.</p>
+                            <dl class="ab3-facts">
+                                <div><dt data-i18n="ab3.base">Base</dt><dd>Barcelos, PT</dd></div>
+                                <div><dt data-i18n="ab3.focus">Focus</dt><dd>Web · Apps · <span data-i18n="ab3.systems">Systems</span></dd></div>
+                                <div><dt data-i18n="ab3.off">Off the code</dt><dd data-i18n="ab3.offv">Drawing and music</dd></div>
+                            </dl>
+                            <div class="ab3-skills" id="ab2-skills">
+                                <div><h4 data-i18n="skills.lang">Languages</h4><div class="skills" id="skillsLanguages"></div></div>
+                                <div><h4 data-i18n="skills.fw">Frameworks</h4><div class="skills" id="skillsFrameworks"></div></div>
+                                <div><h4 data-i18n="skills.data">CMS &amp; databases</h4><div class="skills" id="skillsData"></div></div>
+                                <div><h4 data-i18n="skills.tools">Tools</h4><div class="skills" id="skillsTools"></div></div>
+                            </div>
+                            <div class="ab3-btns" id="ab2-resume">
+                                <a class="ab3-b1" href="assets/Arthur-Sal-CV.pdf" target="_blank" data-i18n="resume.cvBtn">Download CV</a>
+                                <a class="ab3-b2" href="https://github.com/arthrtx" target="_blank" rel="noopener">github.com/arthrtx</a>
+                                <a class="ab3-b2" href="#ab3-sketch"><span data-i18n="ab3.sk">See sketchbook</span>&nbsp;↓</a>
                             </div>
                         </div>
-                        <div class="ab2-code" aria-hidden="true">
-                            <pre><b>const</b> arthur = {
-  role: <i>"developer"</i>,
-  base: <i>"Barcelos, PT"</i>,
-  loves: [<i>"code"</i>, <i>"music"</i>],
-  status: <i>"open to work"</i>
-};
-
-<b>while</b> (alive) {
-  create();
-  listen();
-  repeat();
-}</pre>
-                        </div>
-                    </article>
-                    <svg class="ab2-chev" viewBox="0 0 860 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18h46l16 22H16Z"/><path d="M80 18h320l-14 22H96Z"/><path d="M290 22h22l-8 14h-22ZM320 22h22l-8 14h-22ZM350 22h22l-8 14h-22Z"/><path d="M420 40 446 0h70l26 40h-28l-14-22h-28l-14 22Z"/><path d="M560 0h260v40H530Z"/><path d="M604 8h22l-8 16h-22ZM636 8h22l-8 16h-22ZM668 8h22l-8 16h-22ZM700 8h22l-8 16h-22Z" fill="#fff"/></svg>
-                    <div class="ab2-resume" id="ab2-resume">
-                        <h3 data-i18n="resume.title">Resume</h3>
-                        <p data-i18n="resume.cv">Download my CV to get a quick overview of my background, skills, and experience.</p>
-                        <p data-i18n="resume.gh">Visit my GitHub to explore more projects and everything I've been working on.</p>
-                        <div class="ab2-bar">
-                            <a href="assets/Arthur-Sal-CV.pdf" target="_blank" data-i18n="resume.cvBtn">Download CV</a>
-                            <a href="https://github.com/arthrtx" target="_blank" rel="noopener">github.com/arthrtx</a>
-                        </div>
-                        <a class="ab2-arrow" href="https://github.com/arthrtx" target="_blank" rel="noopener" aria-label="GitHub">→</a>
+                        <div class="ab3-mot" aria-hidden="true"><span data-i18n="ab2.f1">Study</span><span data-i18n="ab2.f2">Build</span><span data-i18n="ab2.f3">Repeat</span></div>
                     </div>
 
-                    <div class="ab2-foot"><span class="on" data-i18n="ab2.f1">Study</span><span data-i18n="ab2.f2">Build</span><span data-i18n="ab2.f3">Repeat</span></div>
+                    <section class="ab3-sk" id="ab3-sketch" aria-labelledby="ab3SkTitle">
+                        <div class="ab3-sk-head">
+                            <h3 id="ab3SkTitle">Sketch<em>book</em></h3>
+                            <p data-i18n="ab3.skp">Collages, drawings and cutouts. Many of the ideas that later turn into code start here.</p>
+                        </div>
+                        <div class="ab3-sk-body">
+                            <div class="ab3-count"><b id="skNum">01</b><small><span data-i18n="ab3.of">of</span> 8 · <span data-i18n="ab3.drag">drag to turn</span></small></div>
+                            <div class="ab3-book fechado" id="skStage" role="img" aria-label="Sketchbook page"></div>
+                            <div class="ab3-thumbs" id="skThumbs"></div>
+                        </div>
+                    </section>
                 </div>
 
                 <div class="ab2-bottom">
                     <span>OFF / ON</span><span class="ab2-online">ONLINE</span>
-                    <button type="button" class="ab2-up" id="ab2Up"><span data-i18n="outro.up">Back to top</span><b aria-hidden="true">↑</b></button>
+                    <button type="button" class="ab2-up" id="ab2Up"><span data-i18n="outro.up">Back to top</span></button>
                 </div>
             </div>
         </div>
-        <button class="paper-pull" id="paperPull" type="button" aria-label="Close about me">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 5-5 5 5"/><path d="m7 12 5-5 5 5"/></svg>
-        </button>
+        <button class="paper-pull" id="paperPull" type="button"><span data-i18n="pv.close">Close</span></button>
     </div>
 </section>
 
@@ -369,12 +388,37 @@
     <span class="mp-txt"><b id="mpTrack">Sunset Drive</b><small>arthr.tx · house</small></span>
     <button type="button" class="mp-btn" id="mpPlay" aria-label="Play / pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
     <button type="button" class="mp-btn" id="mpNext" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg></button>
+    <button type="button" class="mp-btn" id="mpClose" aria-label="Close player"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button>
 </div>
 
 <div class="proj-frame" id="projFrame" hidden></div>
 
-<script src="music.js?v=90"></script>
-<script src="script.js?v=90"></script>
+<div class="ck-banner" id="ckBanner" role="dialog" aria-live="polite" aria-labelledby="ckTxt" hidden>
+    <p id="ckTxt"><span class="ck-ico"><svg viewBox="0 0 220 220" aria-hidden="true"> <defs> <filter id="edgeB" x="-10%" y="-10%" width="120%" height="120%"> <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" result="n"/> <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/> </filter> <filter id="doughB" x="-5%" y="-5%" width="110%" height="110%"> <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" result="grain"/> <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="2" result="bumps"/> <feComposite in="grain" in2="bumps" operator="arithmetic" k2=".35" k3=".65" result="h"/> <feColorMatrix in="h" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="ha"/> <feDiffuseLighting in="ha" surfaceScale="5" diffuseConstant="1.05" lighting-color="#fff" result="lit"> <feDistantLight azimuth="235" elevation="48"/> </feDiffuseLighting> <feComposite in="lit" in2="SourceGraphic" operator="arithmetic" k1="1.1" k2="0" k3="0" k4="0" result="shade"/> <feComposite in="shade" in2="SourceAlpha" operator="in"/> </filter> <radialGradient id="baseB" cx="42%" cy="36%" r="70%"> <stop offset="0" stop-color="#f2c27c"/> <stop offset=".55" stop-color="#d79a52"/> <stop offset=".85" stop-color="#b8763a"/> <stop offset="1" stop-color="#8e5322"/> </radialGradient> <radialGradient id="rimB" cx="50%" cy="50%" r="50%"> <stop offset=".78" stop-color="#000" stop-opacity="0"/> <stop offset="1" stop-color="#5a2f10" stop-opacity=".55"/> </radialGradient> <radialGradient id="glossB" cx="35%" cy="28%" r="45%"> <stop offset="0" stop-color="#fff6e0" stop-opacity=".55"/> <stop offset="1" stop-color="#fff6e0" stop-opacity="0"/> </radialGradient> <radialGradient id="chocB" cx="35%" cy="30%" r="75%"> <stop offset="0" stop-color="#7a4a2a"/> <stop offset=".45" stop-color="#3d2112"/> <stop offset="1" stop-color="#1c0d06"/> </radialGradient> <filter id="chipShB" x="-50%" y="-50%" width="200%" height="200%"> <feDropShadow dx="1.5" dy="2.5" stdDeviation="1.5" flood-color="#4a250c" flood-opacity=".55"/> </filter> <filter id="softB" filterUnits="userSpaceOnUse" x="0" y="160" width="230" height="70"><feGaussianBlur stdDeviation="7"/></filter> <mask id="bitesB"> <rect width="220" height="220" fill="#fff"/> <circle class="ckb ckb4" fill="#000" cx="110" cy="110" r="130"/> <g fill="#000" class="ckb ckb1"><circle cx="188" cy="56" r="24"/><circle cx="165" cy="34" r="10"/><circle cx="203" cy="84" r="9"/><circle cx="176" cy="30" r="6"/></g> <g fill="#000" class="ckb ckb2"><circle cx="205" cy="122" r="21"/><circle cx="190" cy="98" r="8"/><circle cx="196" cy="148" r="8"/></g> <g fill="#000" class="ckb ckb3"><circle cx="154" cy="196" r="22"/><circle cx="178" cy="176" r="9"/><circle cx="126" cy="200" r="8"/></g> </mask> <clipPath id="ckClipB"><circle cx="110" cy="110" r="88"/></clipPath> <linearGradient id="crumbB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c07a"/><stop offset="1" stop-color="#b8763a"/></linearGradient> </defs> <g class="ckc" mask="url(#bitesB)"><image href="assets/img/cookie-3d-sm.webp" x="0" y="0" width="220" height="220"/></g> <g class="ckm" fill="url(#crumbB)"> <path class="ckm1" d="M178 74c2-3 7-2 7 1s-3 5-5 4-3-3-2-5z"/><path class="ckm2" d="M166 60c2-2 5-1 5 1s-2 4-4 3-2-2-1-4z"/> <path class="ckm3" d="M190 130c2-3 7-1 6 2s-3 4-5 3-2-3-1-5z"/><path class="ckm4" d="M182 144c1-2 4-1 4 1s-2 3-3 2-2-2-1-3z"/> <path class="ckm5" d="M148 182c2-3 7-2 7 1s-3 5-5 4-3-3-2-5z"/><path class="ckm6" d="M164 174c1-2 5-1 4 1s-2 3-3 3-2-2-1-4z"/> </g> </svg> </span> <span data-i18n="ck.text">Accept cookies?</span> <a href="privacidade.html" data-i18n="ck.more">Privacy &amp; Cookies</a></p>
+    <div class="ck-btns">
+        <button type="button" id="ckAceitar" data-i18n="ck.accept">Yes, please</button>
+        <button type="button" id="ckRecusar" data-i18n="ck.reject">No, thanks</button>
+    </div>
+</div>
 
+<script src="music.js?v=90"></script>
+<script src="script.js?v=161"></script>
+<script src="meniscus.js?v=4"></script>
+<script src="scroll.js?v=104"></script>
+<script src="boneco.js?v=123"></script>
+<script src="boneco2.js?v=8"></script>
+<script src="reg.js?v=7"></script>
+<script src="about3.js?v=5"></script>
+<script src="footer.js?v=3"></script>
+<script src="cookies.js?v=2"></script>
+
+
+<script>
+(() => {
+    const v = document.getElementById("pinVideo");
+    if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .25 }).observe(v);
+})();
+</script>
 </body>
 </html>

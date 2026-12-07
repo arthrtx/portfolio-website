@@ -1,0 +1,202 @@
+/* página do projeto com tema de metro (constrói-se no metro.js) */
+.mt-on .pv-top { display: none; }
+.mt-on .pv { background: #030303; animation: none; }
+.mt-on .pv > :not(.mt) { display: none !important; }
+
+.mt { --mt-steel: url("assets/img/tex-inox.webp");
+      position: absolute; inset: 0; overflow: hidden; background: #030303; color: #0f2a1d; font: 500 16px/1.5 "Inter Tight", "DM Sans", sans-serif; }
+.mt-stage { position: absolute; left: var(--mt-x, 0px); top: calc(100% - 940px * var(--mt-s, 1)); width: 1920px; height: 940px; transform: scale(var(--mt-s, 1)); transform-origin: 0 0; }
+.mt button { font: inherit; cursor: pointer; }
+
+/* placa suspensa */
+.mt-wire { position: absolute; bottom: calc(100% - 30px); height: 3000px; width: 2px; background: #4a4d4b; }
+.mt-sign { position: absolute; z-index: 5; left: 60px; right: 60px; top: 26px; height: 150px; padding: 0 0 10px 12px; border-radius: 28px; background: #0f3d2a; box-shadow: 0 30px 50px rgba(0, 0, 0, .35); }
+.mt-face { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 34px; height: 100%; padding: 0 36px; border-radius: 22px; background: #fff; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .05); }
+.mt-ar { flex: none; width: 30px; height: 30px; fill: none; stroke: #0f3d2a; stroke-width: 3; stroke-linecap: square; }
+.mt-brand { display: flex; align-items: center; gap: 18px; }
+.mt-brand h2::before, .mt-brand h2::after { display: none !important; content: none !important; }
+.mt-brand h2 { margin: 0; padding: 0; border: 0; font: 700 46px/1 "Inter Tight", sans-serif; letter-spacing: -.03em; color: #0f2a1d; }
+.mt-brand small, .mt-pos small, .mt-d small { display: block; margin-top: 5px; font-size: 13px; color: #6f7a74; font-weight: 500; }
+.mt-pos { display: flex; align-items: center; gap: 30px; }
+.mt-pos b { font-size: 22px; font-weight: 700; }
+.mt-sep { width: 1px; height: 70px; background: #d6d8d5; }
+.mt-dst { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.mt-d { display: flex; align-items: center; gap: 14px; padding: 2px 4px; border: 0; background: none; color: #0f2a1d; text-align: right; border-radius: 10px; transition: background .2s; }
+.mt-d:hover { background: #f0f2ef; }
+.mt-d > span:first-child { font-size: 21px; font-weight: 600; }
+.mt-d small { margin-top: 0; font-size: 11px; color: #8a938e; }
+.mt-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; font: 700 14px "Inter Tight", sans-serif; font-style: normal; }
+.mt-led { padding: 3px 12px; border-radius: 4px; background: #111; color: #ffc929; font: 600 22px "IBM Plex Mono", Consolas, monospace; letter-spacing: .04em; }
+.mt-d:hover .mt-ar { transform: translateX(4px) !important; }
+.mt-d[data-mt-step="-1"]:hover .mt-ar { transform: rotate(180deg) translateX(4px) !important; }
+.mt-x { display: grid; place-items: center; width: 56px; height: 56px; border: 0; border-radius: 50%; background: #0f3d2a; color: #fff; font-size: 20px; transition: background .2s, transform .2s; }
+.mt-x:hover { background: var(--linha); transform: rotate(90deg); }
+
+/* carruagem */
+.mt-train { position: absolute; left: 0; top: 196px; width: 1920px; height: 744px; }
+.mt-car { position: absolute; left: 0; right: 0; top: 0; height: 636px; overflow: hidden;
+          background: var(--mt-steel), linear-gradient(#f1efe8 0%, #e6e3da 45%, #d7d2c5 62%, #b9ae95 74%, #c9bfa8 82%, #8b8170 100%); background-blend-mode: overlay, normal; box-shadow: inset 0 2px 0 #fff; }
+.mt-band { position: absolute; left: 0; right: 0; top: 12px; height: 44px; background: linear-gradient(color-mix(in srgb, var(--linha) 100%, #fff 8%), var(--linha) 60%, color-mix(in srgb, var(--linha) 80%, #000)); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .25), inset 0 -2px 0 rgba(0, 0, 0, .25), 0 3px 0 #f6f5f0; }
+.mt-band i { position: absolute; top: 16px; height: 7px; border-radius: 7px; background: rgba(255, 255, 255, .85); filter: blur(1.4px); box-shadow: 0 0 10px rgba(255, 255, 255, .6); }
+.mt-num { position: absolute; left: 1770px; top: 7px; padding: 0 8px; border: 2px solid #fff; border-radius: 4px; color: #fff; font: 800 18px/26px "Inter Tight", sans-serif; letter-spacing: .04em; }
+.mt-red { position: absolute; left: 62px; top: 20px; width: 54px; height: 30px; border-radius: 3px; background: #e8604d; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25); }
+
+.mt-door { position: absolute; top: 78px; width: 288px; height: 532px; overflow: hidden; display: grid; padding: 10px 6px 0; border-radius: 30px 30px 0 0;
+           background: linear-gradient(90deg, #9c9a93, #e7e5de 12%, #c9c6bd 50%, #e7e5de 88%, #9c9a93); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .12), 0 0 0 1px rgba(0, 0, 0, .08); }
+.mt-in { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: #151a18; border-radius: 22px 22px 0 0; overflow: hidden; }
+.mt-leaf { position: relative; border-radius: 22px 22px 0 0; overflow: hidden; transition: transform .7s cubic-bezier(.6, 0, .2, 1);
+           background: var(--mt-steel), linear-gradient(90deg, #a9a69d, #e9e7e0 20%, #cfcbc0 55%, #efede6 80%, #b2afa6); background-blend-mode: overlay, normal; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); }
+.mt-door:hover .mt-leaf:first-child { transform: translateX(-18px); }
+.mt-door:hover .mt-leaf:last-child { transform: translateX(18px); }
+.mt-gold { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; border-top: 1px solid rgba(255, 255, 255, .5);
+           background: var(--mt-steel), linear-gradient(90deg, #7d6d4f, #c9b993 22%, #9b8963 45%, #d8caa6 68%, #a8956f 85%, #7a6a4c); background-blend-mode: overlay, normal; }
+.mt-stk { position: absolute; left: 14px; right: 14px; top: 16px; height: 16px; overflow: hidden; border-radius: 3px; background: #1b1b1b; color: #f2f2f2; font: 700 8px/16px "IBM Plex Mono", Consolas, monospace; letter-spacing: .08em; text-align: center; white-space: nowrap; }
+.mt-dw { position: absolute; left: 14px; right: 14px; top: 44px; height: 196px; padding: 9px; border-radius: 26px; background: #e9e8e3; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25), 0 1px 0 #fff; }
+.mt-dw b { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 18px; background: linear-gradient(160deg, #1b2321, #050707 70%); box-shadow: inset 0 0 0 3px #c9c8c2, inset 0 6px 14px rgba(0, 0, 0, .8); }
+.mt-dw b::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, .12) 31% 38%, transparent 39%); }
+.mt-sq { position: absolute; left: 22px; top: 258px; width: 54px; height: 12px; background: #f4f4f1; border: 1px solid #bbb; }
+.mt-tg { position: absolute; right: 22px; top: 258px; width: 26px; height: 14px; border-radius: 2px; background: #101010; }
+
+.mt-btn, .mt-btns { position: absolute; z-index: 3; left: 50%; top: 300px; translate: -50% 0; }
+.mt-btns { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mt-btns .mt-btn { position: static; translate: none; }
+.mt-btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border: 0; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap; text-decoration: none; box-shadow: 0 10px 22px rgba(0, 0, 0, .28); transition: transform .2s, filter .2s; }
+.mt-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.mt-btn svg { width: 16px; height: 16px; fill: currentColor; }
+.mt-b1 { background: var(--linha); color: #fff; }
+.mt-b2 { background: #111; color: #fff; }
+.mt-b3 { background: #fff; color: #111; }
+
+.mt-glass { position: absolute; top: 96px; height: 446px; overflow: hidden; border-radius: 6px; background: linear-gradient(180deg, #0c1714, #07100d 60%, #0a1411); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .6), inset 0 0 40px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .6); }
+.mt-refl { position: absolute; z-index: 2; left: 0; right: 0; top: 78px; display: flex; gap: 56px; padding-left: 20px; pointer-events: none; }
+.mt-refl i { flex: none; width: 120px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .75); filter: blur(1.2px); box-shadow: 0 0 12px rgba(255, 255, 255, .4); }
+.mt-sheen { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 0 55%, rgba(255, 255, 255, .05) 56% 70%, transparent 71%); }
+.mt-gv { left: 350px; width: 640px; }
+.mt video.pv-bg { all: unset; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); }
+.mt-pl { position: absolute; z-index: 3; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .92); color: #111; font-weight: 700; font-size: 15px; transition: transform .2s; }
+.mt-pl:hover { transform: scale(1.04); }
+.mt-pl i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--linha); color: #fff; }
+.mt-pl svg { width: 15px; height: 15px; fill: currentColor; }
+.mt-gt { left: 1330px; width: 570px; }
+.mt-txt { position: absolute; z-index: 3; inset: 100px 26px 16px 30px; overflow-y: auto; padding-right: 8px; color: #dfe7e3; font-size: 15px; line-height: 1.6; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent; }
+.mt-txt p { margin: 0; }
+.mt-lbl { display: block; margin: 0 0 8px; font: 600 11px "IBM Plex Mono", Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--linha) 55%, #fff); }
+.mt-lbl-r { color: #ff8a7a; }
+.mt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 22px; }
+.mt-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; font-size: 12.5px; }
+.mt-chips i { width: 8px; height: 8px; border-radius: 50%; }
+.mt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
+.mt-shots { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.mt-shots figure { all: unset; flex: none; width: 120px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .15); cursor: zoom-in; }
+.mt-shots img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity .2s, transform .3s; }
+.mt-shots figure:hover img { opacity: 1; transform: scale(1.06); }
+.mt-serif { position: absolute; left: 1340px; top: 562px; font: 400 40px/1 Georgia, "Times New Roman", serif; color: #2c2a25; letter-spacing: -.01em; white-space: nowrap; }
+.mt-skirt { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(color-mix(in srgb, var(--linha) 70%, #000), color-mix(in srgb, var(--linha) 40%, #000)); border-top: 3px solid #aaa597; }
+
+/* rodas e carril */
+.mt-bogie { position: absolute; top: 636px; width: 200px; height: 30px; border-radius: 4px; background: linear-gradient(#2b2f2d, #161817); }
+.mt-roda { position: absolute; top: 640px; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle, #8f9591 0 14%, #3a3e3c 15% 52%, #1c1f1e 53% 64%, #5b605d 65% 72%, #1a1c1b 73%); }
+.mt-roda::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 14px; margin-left: -1.5px; background: #6d7370; }
+.mt-via { position: absolute; left: -1400px; right: -1400px; top: 686px; height: 28px; background: repeating-linear-gradient(90deg, #2a2622 0 46px, #141210 46px 92px); }
+.mt-rail { position: absolute; left: -1400px; right: -1400px; top: 692px; height: 9px; background: linear-gradient(#e2e4e2, #9da19e 40%, #5a5e5b); box-shadow: 0 2px 3px rgba(0, 0, 0, .6); }
+.mt-rail2 { position: absolute; left: -1400px; right: -1400px; top: 701px; height: 5px; background: #2f3230; }
+
+/* o comboio chega e trava ao abrir/trocar de projeto */
+.pv.active .mt-car, .pv.active .mt-bogie, .pv.active .mt-roda { animation: mtChega 1.3s cubic-bezier(.12, .75, .2, 1) both; }
+.pv.active .mt-roda { animation: mtChega 1.3s cubic-bezier(.12, .75, .2, 1) both, mtGira 1.3s cubic-bezier(.12, .75, .2, 1) both; }
+.pv.active .mt-sign { animation: mtBalanca 1.6s ease-out both; transform-origin: 50% -30px; }
+@keyframes mtChega { from { translate: 3892px 0; } }
+@keyframes mtGira { from { rotate: 1440deg; } }
+@keyframes mtBalanca { 0% { rotate: -1.5deg; } 35% { rotate: 1deg; } 65% { rotate: -.4deg; } 100% { rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .pv.active .mt-car, .pv.active .mt-bogie, .pv.active .mt-roda, .pv.active .mt-sign { animation: none; }
+  .mt-leaf { transition: none; }
+}
+
+/* telemóvel: a mesma ideia, empilhada */
+.mt-mob .mt { overflow-y: auto; }
+.mt-mob .mt-stage { position: static; width: auto; height: auto; transform: none; padding: 14px 12px 24px; }
+.mt-mob .mt-wire, .mt-mob .mt-door .mt-in, .mt-mob .mt-refl, .mt-mob .mt-bogie, .mt-mob .mt-roda, .mt-mob .mt-via, .mt-mob .mt-rail, .mt-mob .mt-rail2, .mt-mob .mt-red, .mt-mob .mt-num, .mt-mob .mt-serif, .mt-mob .mt-pos { display: none; }
+.mt-mob .mt-sign { position: relative; left: auto; right: auto; top: auto; height: auto; padding: 0 0 6px 6px; border-radius: 20px; }
+.mt-mob .mt-face { grid-template-columns: 1fr auto; gap: 14px; padding: 16px; border-radius: 16px; }
+.mt-mob .mt-brand { grid-column: 1; }
+.mt-mob .mt-brand .mt-ar { display: none; }
+.mt-mob .mt-brand h2 { font-size: 30px; }
+.mt-mob .mt-x { grid-column: 2; grid-row: 1; justify-self: end; flex: none; width: 44px; height: 44px; padding: 0; }
+.mt-mob .mt-ext { display: none; }
+.mt-mob .mt-dst { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; }
+.mt-mob .mt-d > span:first-child { font-size: 15px; }
+.mt-mob .mt-d .mt-ar { width: 22px; height: 22px; }
+.mt-mob .mt-led { font-size: 15px; }
+.mt-mob .mt-train { position: static; width: auto; height: auto; margin-top: 16px; }
+.mt-mob .mt-car { position: relative; height: auto; display: flex; flex-direction: column; gap: 12px; padding: 66px 12px 40px; border-radius: 18px; }
+.mt-mob .mt-glass, .mt-mob .mt-door { position: relative; left: auto !important; top: auto; width: auto; height: auto; }
+.mt-mob .mt-gv { aspect-ratio: 16 / 10; }
+.mt-mob .mt-door { order: 3; height: auto; padding: 12px; border-radius: 16px; display: flex; justify-content: center; }
+.mt-mob .mt-door .mt-btn, .mt-mob .mt-door .mt-btns { position: static; translate: none; }
+.mt-mob .mt-door .mt-btns { flex-direction: row; }
+.mt-mob .mt-txt { position: relative; inset: auto; padding: 18px; overflow: visible; }
+.mt-mob .mt-two { grid-template-columns: 1fr; }
+
+/* v2: carruagem mais próxima de um metro real (aço escovado, caixilhos, reflexos) */
+.mt-car::before { content: ""; position: absolute; inset: 56px 0 26px; pointer-events: none; opacity: .55;
+  background: repeating-linear-gradient(90deg, transparent 0 130px, rgba(255, 255, 255, .5) 150px 175px, transparent 205px 330px, rgba(0, 0, 0, .07) 350px 380px, transparent 410px 560px); }
+.mt-band { border-top: 2px solid rgba(255, 255, 255, .75); border-bottom: 2px solid rgba(255, 255, 255, .6); box-sizing: border-box; }
+.mt-band i { height: 6px; top: 15px; filter: blur(1px); }
+
+/* caixilho de aço das portas */
+.mt-door { padding: 12px 9px 0; border-radius: 34px 34px 0 0;
+  background: linear-gradient(90deg, #6f6c64 0, #d8d5cb 7%, #f3f1ea 14%, #b9b5aa 50%, #f3f1ea 86%, #d8d5cb 93%, #6f6c64 100%);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .28), inset 0 3px 0 rgba(255, 255, 255, .7), 0 0 0 1px rgba(0, 0, 0, .25), 6px 0 14px rgba(0, 0, 0, .12), -6px 0 14px rgba(0, 0, 0, .12); }
+.mt-in { gap: 6px; background: #050606; border-radius: 24px 24px 0 0; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .8); }
+.mt-gold { height: 40%; border-top: 2px solid rgba(255, 255, 255, .55);
+  background: var(--mt-steel), linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 30%), linear-gradient(90deg, #7d6d4f, #c9b993 22%, #9b8963 45%, #d8caa6 68%, #a8956f 85%, #7a6a4c); background-blend-mode: overlay, normal, normal; }
+.mt-dw { padding: 8px; border-radius: 28px; background: linear-gradient(145deg, #f6f5f0, #c4c1b6 60%, #a9a69b); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), inset 0 0 0 5px rgba(255, 255, 255, .45), 0 2px 3px rgba(0, 0, 0, .25); }
+.mt-dw b { border-radius: 21px; background: linear-gradient(160deg, #26302d, #060808 65%); box-shadow: inset 0 0 0 3px #8d8a82, inset 0 0 0 4px rgba(0, 0, 0, .5), inset 0 10px 18px rgba(0, 0, 0, .7); }
+.mt-dw b::after { background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, .16) 23% 34%, transparent 35% 52%, rgba(255, 255, 255, .07) 53% 58%, transparent 59%); }
+.mt-stk { border-radius: 4px; box-shadow: 0 0 0 2px #cfccc2, 0 0 0 3px rgba(0, 0, 0, .3); }
+.mt-sq, .mt-tg { box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+
+/* painéis escuros (vidro) com moldura metálica fina */
+.mt-glass { border-radius: 8px; box-shadow: 0 0 0 3px #c3c0b6, 0 0 0 4px rgba(0, 0, 0, .3), 0 6px 14px rgba(0, 0, 0, .25), inset 0 0 0 2px rgba(0, 0, 0, .7), inset 0 0 40px rgba(0, 0, 0, .45); }
+.mt-sheen { background: linear-gradient(105deg, transparent 0 45%, rgba(255, 255, 255, .06) 46% 58%, transparent 59% 70%, rgba(255, 255, 255, .04) 71% 76%, transparent 77%); }
+
+/* legenda pequena e discreta, como na reference */
+.mt-serif { top: 574px; font-size: 20px; letter-spacing: 0; color: #3a3832; opacity: .9; }
+
+/* saia fina e roda com mais detalhe */
+.mt-skirt { height: 16px; border-top: 2px solid rgba(255, 255, 255, .5); }
+.mt-roda { box-shadow: 0 0 0 3px #101211, 0 4px 6px rgba(0, 0, 0, .5); }
+.mt-via { box-shadow: inset 0 3px 6px rgba(0, 0, 0, .7); }
+
+/* capturas no meio da placa (teste) */
+.mt-pos { min-width: 0; }
+.mt-pn { flex: none; }
+.mt-pos .mt-shots { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: thin; scrollbar-color: rgba(15, 42, 29, .3) transparent; }
+.mt-pos .mt-shots figure { all: unset; flex: none; width: 128px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; border: 1px solid rgba(15, 42, 29, .18); box-shadow: 0 3px 8px rgba(15, 42, 29, .12); cursor: zoom-in; }
+.mt-pos .mt-shots img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.mt-pos .mt-shots figure:hover img { transform: scale(1.08); }
+.mt-mob .mt-pos { display: flex; grid-column: 1 / -1; }
+.mt-mob .mt-pos .mt-sep, .mt-mob .mt-pos .mt-pn { display: none; }
+.mt-mob .mt-pos .mt-shots figure { width: 104px; }
+.mt-pos .mt-shots img, .pv-phone .mt-pos .mt-shots img { filter: none; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.pv-phone .mt-pos .mt-shots figure { width: 56px; aspect-ratio: 9 / 16; display: block; background: none; }
+
+/* painel escuro: texto maior e sem scroll (o tamanho é ajustado no metro.js) */
+.mt-txt { inset: 36px 34px 30px 36px; overflow: hidden; padding-right: 0; line-height: 1.5; }
+.mt-txt .mt-lbl { font-size: 12.5px; margin-bottom: .45em; }
+.mt-chips { margin: .8em 0 1.2em; }
+.mt-chips span { font-size: .8em; }
+.mt-two { gap: 1.4em; margin-bottom: 0; }
+.mt-mob .mt-txt { font-size: 16px; }
+
+/* engate entre carruagens (fole de borracha) */
+.mt-fole { position: absolute; top: 40px; width: 26px; height: 560px; background: repeating-linear-gradient(#1b1d1c 0 10px, #2c2f2d 10px 14px); box-shadow: inset 4px 0 6px rgba(0, 0, 0, .7), inset -4px 0 6px rgba(0, 0, 0, .7); }
+.mt-ext .mt-stk { display: none; }
+.mt-mob .mt-fole { display: none; }
+.pv.active .mt-fole { animation: mtChega 1.3s cubic-bezier(.12, .75, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .pv.active .mt-fole { animation: none; } }
+
+/* escurecer o vídeo com uma camada por cima em vez de filter (o filter refazia-se a cada frame do vídeo) */
+.mt video.pv-bg { filter: none; }
+.mt-gv::after { content: ""; position: absolute; z-index: 1; inset: 0; background: rgba(0, 0, 0, .2); pointer-events: none; }
