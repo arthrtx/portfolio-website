@@ -11,9 +11,24 @@
     <link rel="stylesheet" href="css/style.css?v=275">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;0,700;0,800;1,600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=DM+Sans:wght@300;400;500;600&family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
+<style>
+body.cg-load { overflow: hidden; }
+.cg { position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; background: #0e1311; color: #e9edea; transition: transform .8s cubic-bezier(.76, 0, .24, 1); }
+.cg.fim { transform: translateY(-100%); pointer-events: none; }
+.cg-in { display: grid; justify-items: center; gap: 22px; animation: cgEntra .7s cubic-bezier(.22, .72, 0, 1) both; }
+.cg.fim .cg-in { opacity: 0; transition: opacity .3s; }
+.cg-nome { font: 700 clamp(34px, 6vw, 64px)/1 "Bricolage Grotesque", "Segoe UI", sans-serif; letter-spacing: -.03em; }
+.cg-barra { width: min(220px, 50vw); height: 2px; background: rgba(233, 237, 234, .2); overflow: hidden; }
+.cg-barra i { display: block; height: 100%; background: #e9edea; transform-origin: 0 50%; animation: cgBarra 1.1s cubic-bezier(.22, .72, 0, 1) both; }
+@keyframes cgEntra { from { opacity: 0; transform: translateY(14px); } }
+@keyframes cgBarra { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .cg { transition: opacity .3s; } .cg.fim { transform: none; opacity: 0; } .cg-in, .cg-barra i { animation: none; } }
+</style>
 </head>
 
-<body>
+<body class="cg-load">
+<div class="cg" id="cg" aria-hidden="true"><div class="cg-in"><span class="cg-nome">arthr.tx</span><span class="cg-barra"><i></i></span></div></div>
 
 <a class="skip" href="#conteudo" data-i18n="skip">Skip to content</a>
 
@@ -418,6 +433,33 @@
     const v = document.getElementById("pinVideo");
     if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .25 }).observe(v);
+})();
+</script>
+<script>
+// ecrã de entrada: só sai quando a página, as fontes e o boneco do início estão prontos
+(() => {
+    const cg = document.getElementById("cg");
+    if (!cg) return;
+    const inicio = performance.now();
+    let feito = false;
+    const sair = () => {
+        if (feito) return;
+        feito = true;
+        const resto = Math.max(0, 1000 - (performance.now() - inicio));
+        setTimeout(() => {
+            cg.classList.add("fim");
+            document.body.classList.remove("cg-load");
+            setTimeout(() => cg.remove(), 1000);
+        }, resto);
+    };
+    const carregada = new Promise((ok) => document.readyState === "complete" ? ok() : addEventListener("load", ok, { once: true }));
+    const boneco = new Promise((ok) => {
+        const t = document.getElementById("boneco");
+        if (!t || t.classList.contains("pronto")) return ok();
+        new MutationObserver((_, o) => { if (t.classList.contains("pronto")) { o.disconnect(); ok(); } }).observe(t, { attributes: true, attributeFilter: ["class"] });
+    });
+    Promise.all([carregada, document.fonts.ready, boneco]).then(() => requestAnimationFrame(() => requestAnimationFrame(sair)));
+    setTimeout(sair, 6000);
 })();
 </script>
 </body>
