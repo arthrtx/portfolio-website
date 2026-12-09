@@ -3,6 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <script>try{if(localStorage.getItem("lang")==="pt"){document.documentElement.lang="pt";document.documentElement.classList.add("pre-pt")}}catch(e){}</script>
 <style>html.pre-pt body{visibility:hidden;animation:prePt 0s 1.5s forwards}@keyframes prePt{to{visibility:visible}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -242,7 +245,7 @@ body.cg-load { overflow: hidden; }
             </a>
             <div class="p2-guide" aria-hidden="true">
                 <span class="p2-bubble" data-i18n="pin.bubble">Click and come see it!</span>
-                <img src="assets/img/boneco-aponta-sm.png?v=3" alt="" loading="lazy">
+                <img src="assets/img/boneco-aponta-sm.png?v=3" alt="" width="900" height="892" loading="lazy">
                 <i class="p2-spark"></i>
             </div>
         </div>
@@ -297,21 +300,21 @@ body.cg-load { overflow: hidden; }
     <label for="nome" data-i18n="contact.name">Name</label>
     <input type="text"
            id="nome"
-           name="Name"
+           name="Name" autocomplete="name"
            placeholder="Name" data-i18n-ph="contact.name"
            required>
 
     <label for="email">Email</label>
     <input type="email"
            id="email"
-           name="Email"
+           name="Email" autocomplete="email"
            placeholder="Email"
            required>
 
     <label for="mensagem" data-i18n="contact.msg">Message</label>
     <textarea
         id="mensagem"
-        name="Message"
+        name="Message" autocomplete="off"
         rows="5"
         placeholder="Message" data-i18n-ph="contact.msg"
         required></textarea>
